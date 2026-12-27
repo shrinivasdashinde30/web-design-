@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday My Love ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ec4899;--deep:#b10e6b;--purple:#8126d1;--ink:#392532;--muted:#765d6b;--white:#fffafd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Poppins,sans-serif;color:var(--ink);background:linear-gradient(135deg,#f8e8fa,#ffe8ef 55%,#f1e7ff);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}
+.stage{min-height:100vh;width:100%;padding:34px 20px;display:none;align-items:center;justify-content:center;flex-direction:column;gap:28px;position:relative;overflow:hidden}
+.stage.active{display:flex;animation:appear .5s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.card{width:min(680px,100%);background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);border-radius:28px;padding:clamp(28px,6vw,54px);text-align:center;box-shadow:0 18px 55px rgba(125,60,110,.14);position:relative;z-index:1}
+.script{font-family:"Dancing Script",cursive}
+h1{font-size:clamp(2.7rem,7vw,4.8rem);line-height:1.08;color:var(--deep);margin:0 0 16px}
+h2{font-size:clamp(2rem,5vw,3rem);color:var(--purple);margin:0;text-align:center}
+p{line-height:1.8}
+.sub{font-size:1.08rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 25px;border-radius:999px;color:white;font-weight:700;background:linear-gradient(100deg,var(--deep),var(--purple));box-shadow:0 8px 18px #8c3a8a33;transition:transform .2s,filter .2s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.btn:active{transform:scale(.97)}
+.btn.secondary{background:#fff;color:var(--purple);border:1px solid #ead6f2}
+.btn-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.music{position:fixed;right:18px;bottom:18px;z-index:20;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--deep);box-shadow:0 5px 20px #4b214322;font-size:20px}
+.heart{position:absolute;color:#ed83b8;opacity:.5;animation:float 8s linear infinite;pointer-events:none}
+@keyframes float{from{transform:translateY(30vh) rotate(0);opacity:0}20%{opacity:.55}to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+.lock{width:min(330px,85vw);height:290px;border-radius:28px;background:#ffffffa8;border:1px solid #fff;box-shadow:0 18px 45px #7e4c7a22;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;text-align:center;padding:25px;cursor:pointer;transition:.2s;z-index:1}
+.lock:hover{transform:translateY(-4px);background:#fff}
+.lock .big-heart{font-size:48px;color:var(--deep)}
+.carousel{width:min(980px,100%);display:flex;align-items:center;justify-content:center;gap:18px}
+.arrow{width:48px;height:48px;flex:0 0 48px;border-radius:50%;background:white;color:var(--purple);font-size:28px;box-shadow:0 5px 15px #5c28551c}
+.gallery{width:100%;display:grid;grid-template-columns:1fr 1.2fr 1fr;align-items:center;gap:18px;min-width:0}
+.photo{height:330px;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 12px 30px #663e5520;position:relative}
+.photo.side{height:280px;opacity:.58;transform:scale(.94)}
+.photo img{width:100%;height:100%;display:block;object-fit:cover}
+.photo.main{border:5px solid white}
+.photo.main .overlay{position:absolute;bottom:0;left:0;right:0;padding:24px 12px 15px;color:#fff;text-align:center;font-weight:600;background:linear-gradient(transparent,#20121bbd)}
+.caption{font-size:1.1rem;text-align:center;margin:0}
+.toast{min-height:22px;color:var(--deep);font-size:.9rem}
+.cake-wrap{display:flex;flex-direction:column;align-items:center;gap:0;cursor:pointer;padding:20px}
+.flame{width:20px;height:30px;border-radius:50% 50% 45% 45%;background:linear-gradient(#fff3a6,#ff8b27,#f04b68);box-shadow:0 0 24px #ffb13b;animation:flicker .65s infinite alternate;transform-origin:bottom}
+@keyframes flicker{to{transform:rotate(5deg) scale(.9);opacity:.8}}
+.flame.out{display:none}
+.candle{height:55px;width:15px;background:repeating-linear-gradient(45deg,#fff 0 6px,#f3b7d0 6px 12px);border-radius:4px 4px 0 0}
+.cake-layer{height:42px;border-radius:10px 10px 4px 4px;box-shadow:inset 0 -7px #00000012}
+.layer1{width:110px;background:#f8c7dd}.layer2{width:165px;background:#e987b6}.layer3{width:220px;background:#c64b91}
+.confetti{position:fixed;top:-20px;width:9px;height:14px;z-index:10;pointer-events:none;animation:fall 3.8s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.1}}
+#letterStage .card{text-align:left}
+#letterStage h2{text-align:center}
+.signature{text-align:center;color:var(--deep);font-family:"Dancing Script",cursive;font-size:2rem}
+@media(max-width:680px){
+ .stage{padding:28px 14px;gap:22px}
+ .carousel{gap:7px}
+ .arrow{width:38px;height:38px;flex-basis:38px;font-size:22px}
+ .gallery{grid-template-columns:1fr;max-width:340px}
+ .photo.side{display:none}
+ .photo{height:min(65vh,390px)}
+ .photo.main{height:min(65vh,390px)}
+ .card{padding:30px 22px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<button class="music" id="musicToggle" type="button" aria-label="Toggle birthday music" title="Toggle birthday music">♫</button>
+
+<section class="stage active" id="stage-intro">
+  <div class="card">
+    <div style="font-size:2rem;color:#ec4899;margin-bottom:12px">♥ ✨ ♥</div>
+    <h1 class="script">Happy Birthday<br>My Love!</h1>
+    <p class="sub">To the most amazing man in my life</p>
+    <p>“Every moment with you is a gift, and today we celebrate the greatest gift of all — YOU!”</p>
+    <button class="btn" type="button" data-go="stage-memories">Open Your Surprise <span>➜</span></button>
+  </div>
+</section>
+
+<section class="stage" id="stage-memories">
+  <h2>Mirror of Memories</h2>
+  <div id="lockedMirror" class="lock" role="button" tabindex="0" aria-label="Unlock memories">
+    <div class="big-heart">♥</div>
+    <strong>Click to unlock memories</strong>
+    <span style="color:var(--muted)">A few moments that mean everything</span>
+  </div>
+  <div id="carouselSection" style="display:none;width:100%;max-width:1000px;flex-direction:column;align-items:center;gap:22px">
+    <div class="carousel">
+      <button class="arrow" id="prevBtn" type="button" aria-label="Previous memory">‹</button>
+      <div class="gallery">
+        <div class="photo side"><img id="prevImg" src="images/Snapchat-146736920.jpg" alt="Previous memory"></div>
+        <div class="photo main"><img id="activeImg" src="images/Snapchat-146736920.jpg" alt="Our memory"><div class="overlay" id="overlayCaption">This smile... my forever favorite</div></div>
+        <div class="photo side"><img id="nextImg" src="images/Snapchat-1569801266.jpg" alt="Next memory"></div>
+      </div>
+      <button class="arrow" id="nextBtn" type="button" aria-label="Next memory">›</button>
+    </div>
+    <p class="caption" id="captionText">This smile... my forever favorite</p>
+    <div class="btn-row">
+      <button class="btn" id="downloadBtn" type="button">♡ Save to Keepsakes</button>
+      <button class="btn" type="button" data-go="stage-cake">Continue to Cake ➜</button>
+    </div>
+    <p class="toast" id="downloadToast" role="status"></p>
+  </div>
+</section>
+
+<section class="stage" id="stage-cake">
+  <h2>Let's Celebrate! 🎂</h2>
+  <div class="cake-wrap" id="cakeBtn" role="button" tabindex="0" aria-label="Blow out the birthday candle">
+    <div class="flame" id="flame"></div>
+    <div class="candle"></div>
+    <div class="cake-layer layer1"></div>
+    <div class="cake-layer layer2"></div>
+    <div class="cake-layer layer3"></div>
+  </div>
+  <p id="cakePrompt">Click the candle to blow it out & make a wish!</p>
+  <button class="btn" type="button" data-go="stage-letter">Continue to Next Page ➜</button>
+</section>
+
+
+<section class="stage" id="stage-letter">
+  <div id="lightUpStage" class="card">
+    <h1 class="script" style="font-size:clamp(2.8rem,7vw,4.5rem)">Light Up My Life</h1>
+    <p class="sub">One last little surprise...</p>
+    <button class="btn" id="lightUpBtn" type="button">✨ Tap to Light Up</button>
+  </div>
+
+  <div id="letterStage" style="display:none;width:100%;max-width:720px;flex-direction:column;align-items:center;gap:20px">
+    <div class="card">
+      <h2>💌 To My Favourite Trouble Maker ❤️</h2>
+      <hr style="border:0;border-top:1px solid #efd9e7;margin:20px 0">
+
+      <p>Happy Birthday, babyyy! 🥹❤️</p>
+
+      <p>First of all, congratulations on surviving another year of being annoying, cute, stubborn, and somehow still my favourite person. 😂</p>
+
+      <p>I don't know how you managed to become such a big part of my life, but here we are. You have this special talent for making me smile even when I'm not in the mood, making me laugh at the silliest things, and sometimes testing my patience like it's your full-time job. 🤭</p>
+
+      <p>I love our little moments, our silly conversations, our random laughs, our teasing, and even those tiny arguments where neither of us wants to admit we're wrong. (Okay, maybe I am right most of the time. 😌)</p>
+
+      <p>But jokes apart, I'm genuinely lucky to have you. You make my days brighter just by being in them. I hope you never stop being your silly, sweet, and wonderfully imperfect self.</p>
+
+      <p>On your special day, I wish you all the happiness, success, love, and endless reasons to smile. May all your dreams come true — and may you always have me around to annoy you, love you, and steal your attention. ❤️</p>
+
+      <p>Here's to more memories, more adventures, more laughter, more hugs, and many more birthdays together.</p>
+
+      <p>And one last thing…</p>
+
+      <p><strong>You're stuck with me, so better get used to it. 😘</strong></p>
+
+      <p class="signature">Happy Birthday, my favourite human. I love you more than you know. ❤️</p>
+
+      <p style="text-align:center;color:var(--muted)">
+        Forever your biggest fan (and your cutest headache),<br>
+        Your girl 💋
+      </p>
+    </div>
+
+    <button class="btn secondary" id="replayBtn" type="button">↻ Replay Surprise</button>
+  </div>
+</section>
+
+
+<script>
+"use strict";
+
+// Keep this page and the images folder together. These names match your VS Code Explorer.
+const memories = [
+  {src:"images/Snapchat-146736920.jpg",alt:"Couple smiling together outdoors",caption:"This smile... my forever favorite"},
+  {src:"images/Snapchat-1569801266.jpg",alt:"Couple posing together",caption:"Our love story continues..."},
+  {src:"images/Snapchat-1643857400.jpg",alt:"A golden moment together",caption:"Every golden moment with you"},
+  {src:"images/Snapchat-1802135707.jpg",alt:"An affectionate moment outdoors",caption:"Forever & always my favorite person"}
+];
+
+const stageIds = ["stage-intro","stage-memories","stage-cake","stage-letter"];
+function goToStage(targetId){
+  if(!stageIds.includes(targetId)) return;
+  stageIds.forEach(id=>{
+    const stage=document.getElementById(id);
+    stage.classList.toggle("active",id===targetId);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll("[data-go]").forEach(button=>{
+  button.addEventListener("click",()=>goToStage(button.dataset.go));
+});
+
+let memoryIndex=0;
+const lockedMirror=document.getElementById("lockedMirror");
+const carouselSection=document.getElementById("carouselSection");
+const activeImg=document.getElementById("activeImg");
+const prevImg=document.getElementById("prevImg");
+const nextImg=document.getElementById("nextImg");
+const captionText=document.getElementById("captionText");
+const overlayCaption=document.getElementById("overlayCaption");
+
+function renderCarousel(){
+  const total=memories.length;
+  const current=memories[memoryIndex];
+  const previous=memories[(memoryIndex-1+total)%total];
+  const next=memories[(memoryIndex+1)%total];
+  activeImg.src=current.src; activeImg.alt=current.alt;
+  prevImg.src=previous.src; prevImg.alt=previous.alt;
+  nextImg.src=next.src; nextImg.alt=next.alt;
+  captionText.textContent=current.caption;
+  overlayCaption.textContent=current.caption;
+}
+function unlockMemories(){
+  lockedMirror.style.display="none";
+  carouselSection.style.display="flex";
+  renderCarousel();
+}
+lockedMirror.addEventListener("click",unlockMemories);
+lockedMirror.addEventListener("keydown",e=>{
+  if(e.key==="Enter"||e.key===" "){e.preventDefault();unlockMemories();}
+});
+document.getElementById("prevBtn").addEventListener("click",()=>{
+  memoryIndex=(memoryIndex-1+memories.length)%memories.length;renderCarousel();
+});
+document.getElementById("nextBtn").addEventListener("click",()=>{
+  memoryIndex=(memoryIndex+1)%memories.length;renderCarousel();
+});
+
+// Save the currently selected photo to the device.
+document.getElementById("downloadBtn").addEventListener("click",()=>{
+  const link=document.createElement("a");
+  link.href=memories[memoryIndex].src;
+  link.download=memories[memoryIndex].src.split("/").pop();
+  document.body.appendChild(link);link.click();link.remove();
+  const toast=document.getElementById("downloadToast");
+  toast.textContent="Your memory is ready to save. ❤️";
+  window.setTimeout(()=>toast.textContent="",3000);
+});
+
+// Cake candle and celebration.
+let celebrated=false;
+function celebrate(){
+  if(celebrated)return;
+  celebrated=true;
+  document.getElementById("flame").classList.add("out");
+  document.getElementById("cakePrompt").textContent="Make a wish! Your birthday celebration has begun! 🎉";
+  for(let i=0;i<65;i++){
+    const piece=document.createElement("span");
+    piece.className="confetti";
+    piece.style.left=Math.random()*100+"vw";
+    piece.style.background=["#ec4899","#8126d1","#ffc857","#f58bb8","#8dd9c5"][i%5];
+    piece.style.animationDelay=(Math.random()*1.2)+"s";
+    piece.style.transform="rotate("+Math.random()*180+"deg)";
+    document.body.appendChild(piece);
+    window.setTimeout(()=>piece.remove(),5500);
+  }
+}
+const cakeBtn=document.getElementById("cakeBtn");
+cakeBtn.addEventListener("click",celebrate);
+cakeBtn.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();celebrate();}});
+
+// Final letter reveal and replay.
+document.getElementById("lightUpBtn").addEventListener("click",()=>{
+  document.getElementById("lightUpStage").style.display="none";
+  document.getElementById("letterStage").style.display="flex";
+});
+document.getElementById("replayBtn").addEventListener("click",()=>{
+  memoryIndex=0;
+  lockedMirror.style.display="flex";
+  carouselSection.style.display="none";
+  document.getElementById("flame").classList.remove("out");
+  document.getElementById("cakePrompt").textContent="Click the candle to blow it out & make a wish!";
+  celebrated=false;
+  document.querySelectorAll(".confetti").forEach(el=>el.remove());
+  document.getElementById("lightUpStage").style.display="block";
+  document.getElementById("letterStage").style.display="none";
+  goToStage("stage-intro");
+});
+
+// Simple original synthesized birthday-style tune; starts only after user clicks.
+let audioContext=null, musicTimer=null, musicPlaying=false, noteStep=0;
+const tune=[261.63,293.66,329.63,392,349.23,329.63,293.66,261.63];
+function playNote(){
+  if(!musicPlaying||!audioContext)return;
+  const osc=audioContext.createOscillator(),gain=audioContext.createGain();
+  osc.type="sine";osc.frequency.value=tune[noteStep%tune.length];
+  gain.gain.setValueAtTime(.0001,audioContext.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.055,audioContext.currentTime+.04);
+  gain.gain.exponentialRampToValueAtTime(.0001,audioContext.currentTime+.34);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start();osc.stop(audioContext.currentTime+.36);
+  noteStep++;musicTimer=window.setTimeout(playNote,390);
+}
+document.getElementById("musicToggle").addEventListener("click",async()=>{
+  musicPlaying=!musicPlaying;
+  const button=document.getElementById("musicToggle");
+  if(musicPlaying){
+    try{
+      audioContext=audioContext||new (window.AudioContext||window.webkitAudioContext)();
+      if(audioContext.state==="suspended")await audioContext.resume();
+      button.textContent="Ⅱ";button.setAttribute("aria-pressed","true");playNote();
+    }catch(error){musicPlaying=false;button.textContent="♫";button.setAttribute("aria-pressed","false");}
+  }else{
+    window.clearTimeout(musicTimer);button.textContent="♫";button.setAttribute("aria-pressed","false");
+  }
+});
+
+// Soft floating hearts.
+for(let i=0;i<14;i++){
+  const heart=document.createElement("span");
+  heart.className="heart";heart.textContent=i%3===0?"✦":"♥";
+  heart.style.left=(Math.random()*100)+"%";
+  heart.style.bottom="-40px";
+  heart.style.fontSize=(14+Math.random()*18)+"px";
+  heart.style.animationDelay=(Math.random()*8)+"s";
+  heart.style.animationDuration=(7+Math.random()*6)+"s";
+  document.body.appendChild(heart);
+}
+</script>
+</body>
+</html>
